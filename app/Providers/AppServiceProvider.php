@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -29,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
             $url->useOrigin($root);
             $url->useAssetOrigin($root);
             $url->forceScheme('https');
+
+            Paginator::currentPathResolver(fn (): string => $url->current());
         }
 
         RateLimiter::for('admin-login', function (Request $request): Limit {
