@@ -14,7 +14,15 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_URL
-        value: https://aranya-mahal-hotel-demo.onrender.com
+        fromService:
+          name: aranya-mahal-hotel-demo
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ASSET_URL
+        fromService:
+          name: aranya-mahal-hotel-demo
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
       - key: APP_KEY
         generateValue: true
       - key: DB_CONNECTION
