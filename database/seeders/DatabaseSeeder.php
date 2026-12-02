@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RoomTypeSeeder::class);
 
-        if (app()->environment('local') && filled(config('demo.admin_password'))) {
+        if (filled(config('demo.admin_email')) && filled(config('demo.admin_password'))) {
             User::query()->updateOrCreate(
                 ['email' => config('demo.admin_email')],
                 [

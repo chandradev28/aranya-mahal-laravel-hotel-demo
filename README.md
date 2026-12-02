@@ -59,3 +59,16 @@ Open `http://127.0.0.1:8000`. The local admin page is at `/admin/login`; its ema
 - `POST /api/v1/booking-requests` — submit a booking request as JSON
 
 The website’s own booking form uses Laravel web routes. New requests start as pending and must be reviewed by the stay desk.
+
+## Deploy on Render
+
+The Render setup uses the same Laravel application with PostgreSQL. Local development can continue to use SQLite.
+
+1. Push the `render-hosting` branch to your GitHub repository.
+2. In Render, choose **New > Blueprint** and select that repository and branch.
+3. Render reads `render.yaml` and creates the web service and PostgreSQL database. Set `DEMO_ADMIN_EMAIL` and `DEMO_ADMIN_PASSWORD` when prompted; use a unique password.
+4. Wait for the deployment to finish. The site URL and admin login will be shown in the Render dashboard.
+
+The Docker image builds the frontend assets, installs PHP dependencies, and runs migrations and seeders at startup. The seeder creates an admin user only when both admin environment variables are set.
+
+Render’s free web service sleeps after 15 minutes without traffic. Its free PostgreSQL database expires after 30 days, so this setup is for a temporary portfolio demo rather than a permanent production site.
