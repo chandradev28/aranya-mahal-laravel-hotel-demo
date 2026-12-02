@@ -25,7 +25,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(UrlGenerator $url): void
     {
         if ($this->app->environment('production')) {
-            $url->forceRootUrl((string) config('app.url'));
+            $root = (string) config('app.url');
+            $url->useOrigin($root);
+            $url->useAssetOrigin($root);
             $url->forceScheme('https');
         }
 
